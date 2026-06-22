@@ -1,0 +1,59 @@
+Algoritmo Facturacion_Retailmax
+	Repetir
+		Escribir "Codigo del producto ( 0 para finalizar): "
+		Leer codigo
+		si codigo <> "0" Entonces
+			Escribir "Nombre del Producto: "
+			Leer  nombre
+			Escribir "Ingrese la Cantidad Requerida: "
+			Leer cantidad
+			Escribir "Precio Unitario: "
+			Leer precioUnitario
+			// Calcular el subtotal del producto
+			subtotalProducto = CalcularSubtotal(cantidad, precioUnitario)
+			totalBruto = totalBruto + subtotalProducto
+			numProductos = numProductos + 1
+			// Mostrar el subtotal
+			Escribir "Subtotal: S/ " subtotalProducto
+		FinSi
+	Hasta Que codigo = "0"
+	montoDescuento = CalcularDescuento(totalBruto)
+	montoigv = CalcularIGV(totalBruto - montoDescuento)
+	totalFinal = (totalBruto - montoDescuento) + montoIGV
+	// Mostrar
+	Mostrarticket(numProductos, totalBruto, montoDescuento, montoIGV, totalFinal)
+FinAlgoritmo
+
+Funcion subtotal <- CalcularSubtotal(_cantidad, _precio)
+	subtotal = _cantidad * _precio
+FinFuncion
+
+Funcion descuento <- CalcularDescuento(montoTotal)
+	// Reglas negocio
+	si montoTotal > 300 Entonces
+		descuento = montoTotal * 0.10
+	SiNo
+		si montoTotal > 150 Entonces
+			descuento = montoTotal * 0.05
+		SiNo
+			descuento = 0
+		FinSi
+	FinSi
+FinFuncion
+
+Funcion igv <- Calcularigv(monto)
+	igv = monto * 0.18
+FinFuncion
+
+Funcion Mostrarticket( numProductos, totalBruto,montoDescuento, montoIGV, montoTotal)
+	Escribir "================================================="
+	Escribir "===========TICKET DE COMPRA - RETAILMAX=========="
+	Escribir "================================================="
+	Escribir "Productos Comprados: " numProductos
+	Escribir "Subtotal Bruto: s/ " totalBruto
+	Escribir "Descuento Aplicado: S/ " montoDescuento
+	Escribir "IGV (18%): S/ " montoIGV
+	Escribir "--------------------------------------------------"
+	Escribir "TOTAL A PAGAR: S/ " montoTotal
+	FinFuncion
+	
